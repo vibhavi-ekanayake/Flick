@@ -34,7 +34,7 @@ export function useWebRTC() {
   const [myProfile, setMyProfile] = useState<Peer>({
     id: '',
     deviceId: '',
-    name: 'Flick Node',
+    name: 'eTap Node',
     deviceType: 'desktop',
     os: 'unknown',
     color: '#0A84FF',

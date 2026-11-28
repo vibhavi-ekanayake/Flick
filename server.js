@@ -291,7 +291,7 @@ app.prepare().then(() => {
   httpServer.listen(port, hostname, () => {
     const localIps = getLocalIpAddresses();
     console.log('\n======================================================');
-    console.log('   FLICK - LOCAL P2P FILE SHARING');
+    console.log('   eTap - TAP • ENJOY | LOCAL P2P FILE SHARING');
     console.log('======================================================');
     console.log(` Localhost:      http://localhost:${port}`);
     if (localIps.length > 0) {

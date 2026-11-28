@@ -11,18 +11,18 @@ const config: Config = {
     extend: {
       colors: {
         ios: {
-          bg: '#07080b',
+          bg: '#060913',
           card: 'rgba(255, 255, 255, 0.05)',
           'card-hover': 'rgba(255, 255, 255, 0.09)',
           border: 'rgba(255, 255, 255, 0.12)',
           'border-highlight': 'rgba(255, 255, 255, 0.25)',
           primary: '#0A84FF',
-          accent: '#5E5CE6',
-          cyan: '#32D74B',
-          teal: '#64D2FF',
+          accent: '#00E5FF',
+          cyan: '#00E5FF',
+          teal: '#38BDF8',
           pink: '#FF375F',
           amber: '#FFD60A',
-          purple: '#BF5AF2',
+          purple: '#6366F1',
         },
       },
       backdropBlur: {
@@ -30,10 +30,10 @@ const config: Config = {
         '4xl': '64px',
       },
       boxShadow: {
-        'glass-glow': '0 0 50px -10px rgba(94, 92, 230, 0.35)',
-        'island-glow': '0 10px 40px -10px rgba(0, 0, 0, 0.8), 0 0 20px 2px rgba(100, 210, 255, 0.15)',
-        'node-glow': '0 0 35px 2px rgba(10, 132, 255, 0.4)',
-        'node-hover': '0 0 50px 8px rgba(191, 90, 242, 0.55)',
+        'glass-glow': '0 0 50px -10px rgba(0, 229, 255, 0.25)',
+        'island-glow': '0 12px 40px -10px rgba(0, 0, 0, 0.85), 0 0 24px 2px rgba(0, 212, 255, 0.18)',
+        'node-glow': '0 0 35px 2px rgba(10, 132, 255, 0.45)',
+        'node-hover': '0 0 50px 8px rgba(0, 229, 255, 0.45)',
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',

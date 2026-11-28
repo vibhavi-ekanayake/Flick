@@ -3,13 +3,14 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Peer } from '../types';
-import { 
-  Laptop, 
-  Smartphone, 
-  Tablet, 
-  Monitor, 
+import {
+  Laptop,
+  Smartphone,
+  Tablet,
+  Monitor,
   UploadCloud,
-  Pencil
+  Pencil,
+  Send,
 } from 'lucide-react';
 
 interface PeerNodeProps {
@@ -31,20 +32,19 @@ export const PeerNode: React.FC<PeerNodeProps> = ({
   const [isHovered, setIsHovered] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Device type icon selector
   const getDeviceIcon = () => {
+    const iconCls = 'w-6 h-6 sm:w-7 sm:h-7 text-white/95';
     switch (peer.deviceType) {
       case 'mobile':
-        return <Smartphone className="w-6 h-6 text-white/90" />;
+        return <Smartphone className={iconCls} />;
       case 'tablet':
-        return <Tablet className="w-6 h-6 text-white/90" />;
+        return <Tablet className={iconCls} />;
       default:
-        if (peer.os === 'windows') return <Monitor className="w-6 h-6 text-white/90" />;
-        return <Laptop className="w-6 h-6 text-white/90" />;
+        if (peer.os === 'windows') return <Monitor className={iconCls} />;
+        return <Laptop className={iconCls} />;
     }
   };
 
-  // Drag and drop handlers for this specific node
   const handleDragOver = (e: React.DragEvent) => {
     if (isSelf) return;
     e.preventDefault();
@@ -71,7 +71,6 @@ export const PeerNode: React.FC<PeerNodeProps> = ({
     }
   };
 
-  // Click trigger
   const handleClick = (e?: React.MouseEvent) => {
     e?.stopPropagation();
     if (isSelf) {
@@ -89,12 +88,14 @@ export const PeerNode: React.FC<PeerNodeProps> = ({
     }
   };
 
+  const accentColor = peer.color || '#00E5FF';
+
   return (
     <motion.div
       className="relative flex flex-col items-center justify-center select-none pointer-events-auto"
       initial={{ scale: 0, opacity: 0 }}
       animate={{
-        scale: isDragOver ? 1.25 : 1,
+        scale: isDragOver ? 1.2 : 1,
         opacity: 1,
         x: position.x,
         y: position.y,
@@ -110,7 +111,7 @@ export const PeerNode: React.FC<PeerNodeProps> = ({
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
     >
-      {/* Hidden file input for click-to-share */}
+      {/* Hidden file input for click/tap-to-share */}
       {!isSelf && (
         <input
           ref={fileInputRef}
@@ -131,12 +132,17 @@ export const PeerNode: React.FC<PeerNodeProps> = ({
         />
       )}
 
+      {/* Subtle Expanding Sonar Ring on Self Node */}
+      {isSelf && (
+        <span className="absolute w-[84px] h-[84px] sm:w-28 sm:h-28 rounded-full border border-cyan-400/30 animate-ping [animation-duration:3.2s] pointer-events-none" />
+      )}
+
       {/* Glowing Orb Backdrop */}
       <div
-        className="absolute -inset-2 rounded-full opacity-60 blur-xl pointer-events-none transition-all duration-500"
+        className="absolute -inset-2 rounded-full opacity-55 blur-xl pointer-events-none transition-all duration-500"
         style={{
-          background: `radial-gradient(circle, ${peer.color || '#0A84FF'} 0%, transparent 70%)`,
-          transform: isHovered || isDragOver ? 'scale(1.4)' : 'scale(1)',
+          background: `radial-gradient(circle, ${isSelf ? '#00E5FF' : accentColor} 0%, transparent 70%)`,
+          transform: isHovered || isDragOver ? 'scale(1.38)' : 'scale(1)',
         }}
       />
 
@@ -144,42 +150,41 @@ export const PeerNode: React.FC<PeerNodeProps> = ({
       <button
         type="button"
         onClick={handleClick}
-        className={`relative z-20 w-20 h-20 sm:w-24 sm:h-24 rounded-full glass-node flex flex-col items-center justify-center cursor-pointer transition-all duration-300 pointer-events-auto ${
+        className={`relative z-20 w-[72px] h-[72px] sm:w-24 sm:h-24 rounded-full glass-node flex flex-col items-center justify-center cursor-pointer transition-all duration-300 pointer-events-auto active:scale-95 ${
           isDragOver
-            ? 'border-cyan-400 shadow-[0_0_40px_rgba(50,215,75,0.6)] scale-110'
+            ? 'border-cyan-400 shadow-[0_0_40px_rgba(0,229,255,0.6)] scale-110'
             : isHovered
             ? 'border-white/40 shadow-node-hover scale-105'
-            : 'border-white/15'
+            : 'border-white/20'
         }`}
         style={{
-          borderColor: isDragOver ? '#32D74B' : isHovered ? peer.color : undefined,
+          borderColor: isDragOver ? '#00E5FF' : isHovered ? accentColor : undefined,
         }}
-        title={isSelf ? 'Click to rename your device' : 'Click to send file'}
+        title={isSelf ? 'Tap to rename your device' : `Tap to send file to ${peer.name}`}
       >
         {isDragOver ? (
-          <UploadCloud className="w-8 h-8 text-cyan-300 animate-bounce" />
+          <UploadCloud className="w-7 h-7 sm:w-8 sm:h-8 text-cyan-300 animate-bounce" />
         ) : (
           <div className="flex flex-col items-center justify-center">
             {getDeviceIcon()}
             {isSelf && (
-              <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-400 mt-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-300 mt-1">
                 You
               </span>
             )}
           </div>
         )}
 
-        {/* Pulse beacon dot */}
+        {/* Status dot */}
         <span
-          className="absolute bottom-1.5 right-1.5 w-3 h-3 rounded-full border-2 border-[#07080b]"
-          style={{ backgroundColor: isSelf ? '#32D74B' : '#0A84FF' }}
+          className="absolute bottom-1 right-1 sm:bottom-1.5 sm:right-1.5 w-3 h-3 rounded-full border-2 border-[#060913]"
+          style={{ backgroundColor: isSelf ? '#00E5FF' : '#38BDF8' }}
         />
       </button>
 
       {/* Device Info & Nickname */}
-      <div className="relative z-30 mt-3 flex flex-col items-center text-center max-w-[170px]">
+      <div className="relative z-30 mt-2.5 flex flex-col items-center text-center max-w-[136px] sm:max-w-[175px]">
         {isSelf ? (
-          /* User's own node: Obvious rename button with pencil */
           <div className="flex flex-col items-center">
             <button
               type="button"
@@ -188,39 +193,45 @@ export const PeerNode: React.FC<PeerNodeProps> = ({
                 onOpenRenameModal?.();
               }}
               className="relative z-40 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 border border-white/20 hover:border-cyan-400 text-white transition group cursor-pointer shadow-md pointer-events-auto"
-              title="Click to rename device"
+              title="Tap to rename device"
             >
-              <span className="text-xs sm:text-sm font-semibold truncate max-w-[120px]">{peer.name}</span>
-              <Pencil className="w-3.5 h-3.5 text-cyan-400 group-hover:scale-110 transition shrink-0" />
+              <span className="text-xs sm:text-sm font-semibold truncate max-w-[100px] sm:max-w-[130px]">
+                {peer.name}
+              </span>
+              <Pencil className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-cyan-400 group-hover:scale-110 transition shrink-0" />
             </button>
-            <span className="text-[10px] text-white/40 mt-1 pointer-events-none">Click to rename</span>
+            <span className="text-[10px] text-white/40 mt-1 pointer-events-none hidden sm:inline">
+              Click to rename
+            </span>
           </div>
         ) : (
-          /* Other peer nodes */
-          <div className="flex flex-col items-center group">
-            <span
-              className="text-xs sm:text-sm font-semibold text-white/90 truncate tracking-tight hover:text-white cursor-pointer"
-              title="Click to send file"
-            >
+          <button
+            type="button"
+            onClick={handleClick}
+            className="flex flex-col items-center group active:scale-95 transition"
+          >
+            <span className="text-xs sm:text-sm font-semibold text-white/95 truncate max-w-[130px] sm:max-w-[165px] tracking-tight group-hover:text-white">
               {peer.name}
             </span>
             <div className="flex items-center gap-1.5 mt-0.5">
-              <span className="text-[10px] uppercase font-mono tracking-wider text-white/40">
+              <span className="text-[10px] uppercase font-mono tracking-wider text-slate-300/60">
                 {peer.os !== 'unknown' ? peer.os : peer.deviceType}
               </span>
             </div>
-          </div>
-        )}
 
-        {/* Action Hint on Hover */}
-        {!isSelf && (
-          <motion.div
-            initial={{ opacity: 0, y: -4 }}
-            animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : -4 }}
-            className="text-[10px] font-medium text-cyan-300 mt-1 bg-white/10 px-2 py-0.5 rounded-full border border-white/10 pointer-events-none"
-          >
-            Drop or click
-          </motion.div>
+            {/* Mobile: Always show subtle Tap pill; Desktop: Show on hover */}
+            <span className="sm:hidden mt-1 inline-flex items-center gap-1 text-[10px] font-semibold text-cyan-300 bg-cyan-500/15 px-2 py-0.5 rounded-full border border-cyan-400/25">
+              <Send className="w-2.5 h-2.5" />
+              Tap to send
+            </span>
+            <motion.div
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : -4 }}
+              className="hidden sm:inline-flex items-center gap-1 text-[10px] font-medium text-cyan-300 mt-1 bg-white/10 px-2.5 py-0.5 rounded-full border border-white/10 pointer-events-none"
+            >
+              Drop or click
+            </motion.div>
+          </button>
         )}
       </div>
     </motion.div>

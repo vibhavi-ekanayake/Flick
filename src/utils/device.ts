@@ -37,7 +37,7 @@ export function detectDevice(): { deviceId: string; deviceType: DeviceType; os: 
       deviceId: 'dev_ssr',
       deviceType: 'desktop',
       os: 'unknown',
-      defaultName: 'Flick Node',
+      defaultName: 'eTap Node',
       color: COLORS[0],
     };
   }

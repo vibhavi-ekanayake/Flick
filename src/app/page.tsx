@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useWebRTC } from '../hooks/useWebRTC';
+import { TopHeader } from '../components/TopHeader';
 import { DynamicIsland } from '../components/DynamicIsland';
 import { RadarScreen } from '../components/RadarScreen';
 import { DropZoneOverlay } from '../components/DropZoneOverlay';
@@ -41,8 +42,11 @@ export default function Home() {
   };
 
   return (
-    <main className="relative w-full h-screen overflow-hidden bg-[#07080b]">
-      {/* 1. Morphing Dynamic Island with 3-Second Undo / Cancel Window */}
+    <main className="relative w-full h-[100dvh] overflow-hidden bg-[#060913]">
+      {/* 1. eTap Brand Header & Invite Action */}
+      <TopHeader peerCount={peers.length} />
+
+      {/* 2. Morphing Dynamic Island with Undo / Progress / Status */}
       <DynamicIsland
         pendingSend={pendingSend}
         activeTransfer={activeTransfer}
@@ -53,7 +57,7 @@ export default function Home() {
         onConfirmSendNow={confirmSendNow}
       />
 
-      {/* 2. Central Sonar Radar & Floating Peer Nodes */}
+      {/* 3. Central Responsive Sonar Radar & Floating Peer Nodes */}
       <RadarScreen
         myProfile={myProfile}
         peers={peers}
@@ -61,26 +65,28 @@ export default function Home() {
         onOpenRenameModal={() => setIsRenameOpen(true)}
       />
 
-      {/* 3. Full Window Drag & Drop Overlay */}
+      {/* 4. Full Window Drag & Drop Overlay */}
       <DropZoneOverlay
         peers={peers}
         onDropFiles={handleDropFiles}
       />
 
-      {/* 4. Incoming File Transfer Approval Sheet */}
+      {/* 5. Incoming File Transfer Approval Sheet */}
       <IncomingTransferModal
         request={incomingRequest}
         onAccept={acceptIncomingTransfer}
         onDecline={declineIncomingTransfer}
       />
 
-      {/* 5. Transfer History & Downloads Drawer */}
+      {/* 6. Transfer History Drawer & Mobile Bottom Dock */}
       <TransferHistoryDrawer
         transfers={transfers}
+        myProfile={myProfile}
         onCancelTransfer={cancelTransfer}
+        onOpenRenameModal={() => setIsRenameOpen(true)}
       />
 
-      {/* 6. Rename Device Modal */}
+      {/* 7. Rename Device Modal */}
       <RenameModal
         isOpen={isRenameOpen}
         currentName={myProfile.name}

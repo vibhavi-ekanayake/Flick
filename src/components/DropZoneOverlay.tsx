@@ -79,13 +79,13 @@ export const DropZoneOverlay: React.FC<DropZoneOverlayProps> = ({
           className="fixed inset-0 z-40 pointer-events-none flex items-center justify-center bg-black/60 backdrop-blur-md"
         >
           {/* Holographic dashed border */}
-          <div className="absolute inset-8 rounded-[40px] border-2 border-dashed border-cyan-400/50 bg-cyan-500/5 flex flex-col items-center justify-center shadow-[0_0_80px_rgba(50,215,75,0.2)]">
+          <div className="absolute inset-4 sm:inset-8 rounded-[32px] sm:rounded-[40px] border-2 border-dashed border-cyan-400/50 bg-cyan-500/5 flex flex-col items-center justify-center shadow-[0_0_80px_rgba(0,229,255,0.2)]">
             <motion.div
               initial={{ scale: 0.8, y: 10 }}
               animate={{ scale: 1, y: 0 }}
-              className="flex flex-col items-center text-center p-8 glass-card rounded-3xl max-w-sm pointer-events-auto"
+              className="flex flex-col items-center text-center p-6 sm:p-8 glass-card rounded-3xl max-w-sm mx-4 pointer-events-auto"
             >
-              <div className="w-16 h-16 rounded-full bg-cyan-400/10 text-cyan-300 flex items-center justify-center mb-4 border border-cyan-400/30 shadow-[0_0_30px_rgba(50,215,75,0.3)]">
+              <div className="w-16 h-16 rounded-full bg-cyan-400/15 text-cyan-300 flex items-center justify-center mb-4 border border-cyan-400/35 shadow-[0_0_30px_rgba(0,229,255,0.35)]">
                 <UploadCloud className="w-8 h-8 animate-bounce" />
               </div>
 

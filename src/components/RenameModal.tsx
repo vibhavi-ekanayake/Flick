@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Pencil, X, Check, Laptop, Sparkles } from 'lucide-react';
+import { Pencil, X, Check } from 'lucide-react';
 
 interface RenameModalProps {
   isOpen: boolean;
@@ -44,36 +44,35 @@ export const RenameModal: React.FC<RenameModalProps> = ({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-2xl">
+      <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-3 sm:p-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-black/70 backdrop-blur-2xl">
         <motion.div
-
-          initial={{ scale: 0.9, opacity: 0, y: 15 }}
+          initial={{ scale: 0.92, opacity: 0, y: 24 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
-          exit={{ scale: 0.9, opacity: 0, y: 15 }}
+          exit={{ scale: 0.92, opacity: 0, y: 24 }}
           transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-          className="glass-card max-w-sm w-full p-6 rounded-[32px] flex flex-col shadow-2xl border border-white/20 relative"
+          className="glass-card max-w-sm w-full p-5 sm:p-6 rounded-[28px] sm:rounded-[32px] flex flex-col shadow-2xl border border-white/20 relative"
         >
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute top-5 right-5 p-1.5 rounded-full text-white/40 hover:text-white hover:bg-white/10 transition"
+            className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-full text-white/45 hover:text-white hover:bg-white/10 active:scale-95 transition"
           >
             <X className="w-4 h-4" />
           </button>
 
           {/* Icon and title */}
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-2xl bg-cyan-500/15 text-cyan-300 flex items-center justify-center border border-cyan-500/25 shadow-[0_0_20px_rgba(50,215,75,0.2)]">
+            <div className="w-10 h-10 rounded-2xl bg-cyan-500/15 text-cyan-300 flex items-center justify-center border border-cyan-400/25 shadow-[0_0_20px_rgba(0,229,255,0.2)]">
               <Pencil className="w-5 h-5" />
             </div>
             <div>
               <h3 className="text-base font-bold text-white tracking-tight">Rename Device</h3>
-              <p className="text-[11px] text-white/50">How others see you on the radar</p>
+              <p className="text-[11px] text-white/55">How others see you on eTap</p>
             </div>
           </div>
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            {/* Input */}
+            {/* Input (16px font on mobile prevents iOS Safari auto-zoom) */}
             <div className="relative">
               <input
                 ref={inputRef}
@@ -82,20 +81,20 @@ export const RenameModal: React.FC<RenameModalProps> = ({
                 maxLength={28}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter device nickname..."
-                className="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/15 text-white placeholder-white/30 text-sm focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 transition"
+                className="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/15 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 transition"
               />
             </div>
 
             {/* Quick Presets */}
             <div>
-              <p className="text-[10px] uppercase font-mono tracking-wider text-white/40 mb-2">Quick Presets</p>
+              <p className="text-[10px] uppercase font-mono tracking-wider text-white/45 mb-2">Quick Presets</p>
               <div className="flex flex-wrap gap-1.5">
                 {PRESET_NAMES.map((preset) => (
                   <button
                     key={preset}
                     type="button"
                     onClick={() => setName(preset)}
-                    className="px-2.5 py-1 rounded-xl bg-white/5 hover:bg-white/10 text-white/70 hover:text-white text-xs border border-white/10 transition"
+                    className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 active:scale-95 text-white/75 hover:text-white text-xs border border-white/10 transition"
                   >
                     {preset}
                   </button>
@@ -104,18 +103,18 @@ export const RenameModal: React.FC<RenameModalProps> = ({
             </div>
 
             {/* Actions */}
-            <div className="flex items-center gap-2.5 mt-2">
+            <div className="flex items-center gap-2.5 mt-1">
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 py-2.5 rounded-2xl text-xs font-semibold text-white/60 bg-white/5 hover:bg-white/10 hover:text-white border border-white/10 transition"
+                className="flex-1 py-3 rounded-2xl text-xs font-semibold text-white/65 bg-white/5 hover:bg-white/10 active:scale-[0.98] hover:text-white border border-white/10 transition min-h-[44px]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={!name.trim()}
-                className="flex-1 py-2.5 rounded-2xl text-xs font-semibold text-black bg-cyan-400 hover:bg-cyan-300 shadow-[0_0_20px_rgba(50,215,75,0.4)] disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center justify-center gap-1.5"
+                className="flex-1 py-3 rounded-2xl text-xs font-bold text-slate-950 etap-cta active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center justify-center gap-1.5 min-h-[44px]"
               >
                 <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                 <span>Save Name</span>

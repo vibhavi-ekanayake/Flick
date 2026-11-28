@@ -2,17 +2,17 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Flick — Instant Local File Sharing',
-  description: 'Fast, secure local network peer-to-peer file transfer.',
+  title: 'eTap — Tap • Enjoy | Instant Local File Sharing',
+  description: 'Fast, secure local network peer-to-peer file transfer. Tap • Enjoy.',
 };
-
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: '#07080b',
+  viewportFit: 'cover',
+  themeColor: '#060913',
 };
 
 export default function RootLayout({
@@ -22,7 +22,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark">
-      <body className="bg-[#07080b] text-gray-100 min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+      <body className="bg-[#060913] text-slate-100 min-h-[100dvh] antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
         {children}
       </body>
     </html>
